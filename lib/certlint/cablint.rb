@@ -122,7 +122,7 @@ module CertLint
 
       # Check if Certlint already found EC public key errors (invalid point encoding)
       # to avoid segfault when accessing EC key properties
-      has_ec_errors = messages.any? { |m| m.include?('EC public key') }
+      has_ec_errors = messages.any? { |m| m.start_with?('E: EC public key ') }
 
       if key.is_a? OpenSSL::PKey::RSA
         if key.n.num_bits < 2048
